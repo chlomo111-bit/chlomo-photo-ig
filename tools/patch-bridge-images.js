@@ -19,8 +19,8 @@ async function sendMedia(jid, url, caption) {
   return [];
 }
 `;
-fs.writeFileSync(F + ".nouveau", s);
-try { cp.execSync("node --check " + F + ".nouveau", { stdio: "pipe" }); }
+fs.writeFileSync(F.replace(/\.mjs$/, ".nouveau.mjs"), s);
+try { cp.execSync("node --check " + F.replace(/\.mjs$/, ".nouveau.mjs"), { stdio: "pipe" }); }
 catch (e) { console.log("ABANDON: erreur de syntaxe " + String(e.stderr).slice(0, 200)); process.exit(1); }
-fs.renameSync(F + ".nouveau", F);
+fs.renameSync(F.replace(/\.mjs$/, ".nouveau.mjs"), F);
 console.log("PATCH OK (sauvegarde: index.mjs.avant-images) - redemarrer bot-chlomo");
